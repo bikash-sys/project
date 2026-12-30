@@ -2,6 +2,14 @@
 
 Add the newest entry first. Keep planned work separate from completed work.
 
+## 2026-12-31 — Settle the open questions
+- Completed: Agreed on all street food, search by dish, 100 m circles, sign-in to contribute and removal requests (F06). Directions are not in v1. Added an "Is it this one?" check for repeat posts.
+- Evidence: REQUIREMENTS.md and D04 to D08. The earlier documents were committed in 86ef19e. This session's changes are not committed.
+- Still untested: Whether students will add stalls more than once. Details marked Proposed are not approved.
+- Blocker: none
+- Next action: Choose the app's name (project owner), then compare technologies in TECH_STACK.md.
+- Related decisions: D04, D05, D06, D07, D08
+
 ## 2026-12-30 — Agree on the first version
 - Completed: Agreed on five features. Wrote the requirements, roadmap and AI context.
 - Evidence: REQUIREMENTS.md lists F01 to F05. Nothing is committed yet.
