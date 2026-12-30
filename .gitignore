@@ -1,0 +1,10 @@
+.DS_Store
+.gradle/
+.kotlin/
+.idea/
+build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore

@@ -84,6 +84,14 @@ College students exploring new areas of Bengaluru struggle to find good, cheap s
   - Home screen widget: useful for faster adding, but the main app must work first.
   - Alerts about new stalls nearby: need enough users and stalls to be useful.
 
+## Existing apps
+
+Found in a web search on 2026-12-31. None has been installed or tried yet.
+
+- [Street Saathi](https://nasvinet.org/street-saathi-mobile-app/): lists street food sellers in Indian cities. This looks closest to Thela.
+- [Mera Thela](https://smartnet.niua.org/smartcode/solutions/mera-thela.html): a government-backed project connecting customers with street vendors, planned as a pilot in Pune.
+- [Thela App](https://apps.apple.com/us/app/thela-app/id6448839797): an iPhone app for ordering from street vendors, mainly fresh produce.
+
 ## Open questions
 
-- What is the app called? "Golgappa Map" is a placeholder from before v1 covered all street food.
+- What does Thela do better than Street Saathi? Try it in one area of Bengaluru to find out.

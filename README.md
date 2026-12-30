@@ -1,12 +1,26 @@
-# Golgappa Map (working title)
+# Thela
 
-An Android app for finding and sharing good, cheap street food.
+Thela (Hindi for a street cart) is an Android app for finding and sharing good, cheap street food.
 
 College students exploring new areas of Bengaluru struggle to find good, cheap street food. Today they rely on friends, chance or Google Maps, which showed mostly restaurants (golgappa at ₹600 for 10 pieces) when we searched. We want them to find a nearby stall with its price and quantity, and to add one they liked in about 20 seconds.
 
 ## Project status
 
-**Planning. There is no app yet.** Nothing can be installed or run.
+**A basic UI runs on an Android phone. It uses sample stalls and saves nothing.**
+
+What works now:
+
+- Browse sample stalls on a drawn map and in a list, and filter by dish.
+- Open a stall to see its price, reviews, comments and status.
+- Add a stall with a photo, food, price, quantity and review. The app asks "Is it this one?" when needed.
+- See your own posts in the food diary.
+
+What does not exist yet:
+
+- A real map and your real location
+- Real accounts. Sign-in only asks for a name.
+- Saving or sharing. Everything you add is gone when the app closes, and removal requests go nowhere.
+- Admin screens
 
 Decided so far:
 
@@ -18,7 +32,25 @@ Decided so far:
 - Anyone can look without an account. Adding a stall needs one.
 - Directions, a home screen widget and nearby alerts are not in the first version.
 
-The technology is not chosen yet, and one [open question](docs/REQUIREMENTS.md#open-questions) remains.
+The app uses Kotlin and Jetpack Compose. The map, backend and database are [not chosen yet](docs/TECH_STACK.md), and one [open question](docs/REQUIREMENTS.md#open-questions) remains.
+
+## Run it on a phone
+
+You need Android Studio, and a phone with Android 8 or newer.
+
+1. On the phone, open Settings > About phone and tap Build number 7 times. Then turn on USB debugging.
+2. Connect the phone by USB and allow debugging when it asks.
+3. Open this folder in Android Studio, choose the phone and press Run.
+
+Or use the terminal on a Mac:
+
+```sh
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+./gradlew installDebug
+./gradlew testDebugUnitTest
+```
+
+If Gradle cannot find the Android SDK, open the project in Android Studio once. The first build downloads a few hundred MB.
 
 ## Documents
 
@@ -26,13 +58,34 @@ The technology is not chosen yet, and one [open question](docs/REQUIREMENTS.md#o
 |---|---|---|
 | [Requirements](docs/REQUIREMENTS.md) | What users can do, and what is in the first version | Drafted, with one open question |
 | [Roadmap](docs/ROADMAP.md) | What gets built, in what order | Drafted |
-| [Technology choices](docs/TECH_STACK.md) | Tools compared and chosen | Blank template |
+| [Technology choices](docs/TECH_STACK.md) | Tools compared and chosen | Started |
 | [Architecture](docs/ARCHITECTURE.md) | User journey, data and how the parts connect | Blank template |
-| [Engineering practices](docs/BEST_PRACTICES.md) | Coding and testing rules | Blank template |
+| [Engineering practices](docs/BEST_PRACTICES.md) | Coding and testing rules | Started |
 | [Decisions](docs/DECISIONS.md) | Important choices and the reasons for them | Started |
 | [Progress](docs/PROGRESS.md) | Log of completed work and next steps | Started |
 | [AI context](AI_CONTEXT.md) | Short project brief for AI assistants | Drafted |
-| [Agent instructions](AGENTS.md) | Rules for AI coding assistants | Template, with a rule to keep all documents updated |
+| [Agent instructions](AGENTS.md) | Rules for AI coding assistants | Rules and test commands added |
+
+## Project improvements and learnings
+
+**How the plan improved**
+
+- Started with golgappa only. It now covers all street food, with search by dish.
+- Exact pins became 100 m circles, because carts move.
+- Repeat posts now ask "Is it this one?", so one stall's reviews do not land on another.
+- Vendors can request removal, because they never agreed to be listed.
+
+**What we learned**
+
+- Saying "I need this" is not the same as adding stalls. This still needs testing with real students.
+- Adding a stall must take less effort than an Instagram post, or people will not bother.
+- Similar apps already exist, so Thela must be better at quick adding and showing price with quantity.
+
+**What to improve next**
+
+- Run a one-week test with about 10 friends and count how many post more than once.
+- Try the existing street food apps and note what they do badly.
+- Later: a home screen widget and alerts about new stalls nearby.
 
 ## Before finishing the planning documents
 

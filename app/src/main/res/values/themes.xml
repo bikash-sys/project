@@ -1,0 +1,4 @@
+<resources>
+    <color name="cart_blue">#1F4E9E</color>
+    <style name="Theme.Thela" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

@@ -74,7 +74,25 @@ Copy this section for each significant decision. Keep previous entries when a de
 - Consequences: Adds one tap to some posts. A wrong answer can still create a duplicate or a mixed-up review. A stall that sells two foods may appear twice.
 - Revisit when: testers often answer wrongly, or duplicates become common.
 
-## D09 — [short title]
+## D09 — Name the app Thela
+- Date and owner: 2026-12-31, project owner
+- Status: accepted
+- Context: The placeholder name mentioned only golgappa, but v1 covers all street food.
+- Alternatives: Khau Spot, Chatpata, Street Bite
+- Choice and reason: Thela is Hindi for a street cart. It is short and covers every kind of food.
+- Consequences: People who do not speak Hindi may not know the word. A web search found similar names, Thela App and Mera Thela, so people may confuse them. The Play Store and trademarks have not been checked directly.
+- Revisit when: the app is about to be published.
+
+## D10 — Build the screens with Kotlin and Jetpack Compose
+- Date and owner: 2026-12-31, chosen by the AI assistant when asked to start building
+- Status: proposed. The project owner should confirm it.
+- Context: v1 is Android only and needs the camera, location and a map.
+- Alternatives: Flutter, React Native
+- Choice and reason: Kotlin with Jetpack Compose is the standard way to build Android apps, and the tools were already installed.
+- Consequences: Direct access to Android features. An iPhone app would need separate work.
+- Revisit when: an iPhone version is planned.
+
+## D11 — [short title]
 - Date and owner: [date, name]
 - Status: [proposed, accepted or superseded]
 - Context: [requirement or constraint]

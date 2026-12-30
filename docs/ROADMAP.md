@@ -9,6 +9,8 @@
 
 A student signs in and adds a stall. Another student finds it by searching for the dish, without signing in. After 2 other people add photos, the admin verifies it. The first student sees it in their diary.
 
+The screens for F01, F02, F03, F05 and F06 exist with sample data. None is finished: they need a real map, accounts and shared storage. F04 shows a stall's status but has no admin screen.
+
 - [ ] F01: Find nearby stalls
 - [ ] F02: Add a stall
 - [ ] F03: View a stall

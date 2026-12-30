@@ -2,13 +2,21 @@
 
 Add the newest entry first. Keep planned work separate from completed work.
 
+## 2026-12-31 — Build a basic UI
+- Completed: Built the map, stall, add, diary and sign-in screens with sample data. Installed the app on an Android 16 phone.
+- Evidence: 11 unit tests pass. Search by dish, stall details, sign-in, missing-field messages, the empty diary and the removal question were checked on the phone.
+- Still untested: Taking a photo and posting a stall on the phone. Posting and "Is it this one?" are covered only by unit tests.
+- Blocker: none
+- Next action: Post a stall on the phone and give feedback on the UI (project owner). Then choose a map.
+- Related decisions: D10
+
 ## 2026-12-31 — Settle the open questions
-- Completed: Agreed on all street food, search by dish, 100 m circles, sign-in to contribute and removal requests (F06). Directions are not in v1. Added an "Is it this one?" check for repeat posts.
-- Evidence: REQUIREMENTS.md and D04 to D08. The earlier documents were committed in 86ef19e. This session's changes are not committed.
+- Completed: Agreed on all street food, search by dish, 100 m circles, sign-in to contribute and removal requests (F06). Directions are not in v1. Added an "Is it this one?" check for repeat posts. Named the app Thela. Added improvements and learnings to the README.
+- Evidence: REQUIREMENTS.md and D04 to D09. Committed in 86ef19e and 3088250, except the name, the learnings and the list of existing apps.
 - Still untested: Whether students will add stalls more than once. Details marked Proposed are not approved.
 - Blocker: none
-- Next action: Choose the app's name (project owner), then compare technologies in TECH_STACK.md.
-- Related decisions: D04, D05, D06, D07, D08
+- Next action: Try Street Saathi in one area of Bengaluru and note what is missing (project owner). Then compare technologies in TECH_STACK.md.
+- Related decisions: D04, D05, D06, D07, D08, D09
 
 ## 2026-12-30 — Agree on the first version
 - Completed: Agreed on five features. Wrote the requirements, roadmap and AI context.

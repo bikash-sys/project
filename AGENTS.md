@@ -8,4 +8,6 @@ Read README.md, AI_CONTEXT.md, docs/PROGRESS.md and the relevant design document
 - Run relevant checks. Report changed files, results and anything untested.
 - Keep README.md, AI_CONTEXT.md and everything in docs/ up to date. When something is decided or changed, update every document it affects in the same piece of work. Record only what was actually agreed or verified, and mark assumptions as assumptions.
 
-Project-specific checks: [add verified commands when available].
+- The project owner does all Git and GitHub work. Do not create branches, commit or push.
+
+Project-specific checks: run `./gradlew assembleDebug testDebugUnitTest`, then check the changed screens on a phone.
