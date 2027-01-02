@@ -92,7 +92,25 @@ Copy this section for each significant decision. Keep previous entries when a de
 - Consequences: Direct access to Android features. An iPhone app would need separate work.
 - Revisit when: an iPhone version is planned.
 
-## D11 — [short title]
+## D11 — Use MapLibre with OpenFreeMap for the map
+- Date and owner: 2026-12-31, chosen by the AI assistant when asked to add a real map
+- Status: proposed. The project owner should confirm it.
+- Context: Stalls need to appear as 100 m circles on real streets, on a student budget.
+- Alternatives: Google Maps, which needs a Google Cloud account with billing
+- Choice and reason: MapLibre is open source. OpenFreeMap serves OpenStreetMap maps for free, with no key and no request limit.
+- Consequences: No bills and no secret key to protect. OpenFreeMap is run on donations and could slow down or stop. It can see which map areas are loaded. The map must credit OpenStreetMap.
+- Revisit when: the map is often slow or down, or Bengaluru streets are missing.
+
+## D12 — Use Supabase to save and share stalls
+- Date and owner: 2026-12-31, recommended by the AI assistant
+- Status: proposed. The project owner has not decided yet.
+- Context: Stalls must be saved, shared between phones and protected by sign-in and admin rules, at no cost.
+- Alternatives: Firebase, Appwrite. See the [comparison](TECH_STACK.md).
+- Choice and reason: Postgres suits stalls with many reviews, and PostGIS finds nearby stalls directly. There is a Mumbai region, an official Kotlin library, and photo storage without a bank card.
+- Consequences: The free project pauses after about a week of low activity and must be resumed by hand. The free plan has no automatic backups. Some Indian internet providers [blocked Supabase](https://www.medianama.com/2026/02/223-supabase-isp-level-block-jiofiber-users-india/) in February 2026. Access was [restored](https://analyticsindiamag.com/ai-news/india-restores-access-to-supabase-after-isp-level-block) in early March, but it could happen again.
+- Revisit when: Supabase cannot be reached on Jio or Airtel, or photos approach 1 GB.
+
+## D13 — [short title]
 - Date and owner: [date, name]
 - Status: [proposed, accepted or superseded]
 - Context: [requirement or constraint]

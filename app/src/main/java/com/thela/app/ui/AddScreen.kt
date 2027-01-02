@@ -39,11 +39,20 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.thela.app.Draft
+import com.thela.app.Fix
 import com.thela.app.R
 import com.thela.app.Stall
 
 @Composable
-fun AddScreen(draft: Draft, showMissing: Boolean, onChange: (Draft) -> Unit, onPost: () -> Unit, modifier: Modifier = Modifier) {
+fun AddScreen(
+    draft: Draft,
+    here: Fix?,
+    location: LocationAccess,
+    showMissing: Boolean,
+    onChange: (Draft) -> Unit,
+    onPost: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val latestDraft by rememberUpdatedState(draft)
     var noCamera by rememberSaveable { mutableStateOf(false) }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { photo ->
@@ -109,7 +118,14 @@ fun AddScreen(draft: Draft, showMissing: Boolean, onChange: (Draft) -> Unit, onP
                 label = { Text("Stall name (optional)") },
                 singleLine = true,
             )
-            Text("People will see a 100 m circle, not your exact spot.", color = Muted, style = MaterialTheme.typography.bodyMedium)
+            when {
+                here?.exact == true ->
+                    Text("Location found. The stall will show as a 100 m circle.", color = Muted, style = MaterialTheme.typography.bodyMedium)
+                location.ready ->
+                    Text("Finding exactly where you are. This is faster outdoors.", color = Muted, style = MaterialTheme.typography.bodyMedium)
+                else -> LocationPrompt("Thela needs your exact location to put the stall on the map.", location)
+            }
+            if (showMissing && here?.exact != true) Problem("Your exact location is still missing.")
             Button(onClick = onPost, Modifier.fillMaxWidth().padding(bottom = 16.dp)) { Text("Add stall") }
         }
     }

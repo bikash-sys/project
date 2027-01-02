@@ -17,12 +17,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.thela.app.Spot
 import com.thela.app.Stall
 
 @Composable
 fun DiaryScreen(
     user: String?,
     stalls: List<Stall>,
+    here: Spot?,
     onOpen: (Stall) -> Unit,
     onSignIn: () -> Unit,
     onAdd: () -> Unit,
@@ -41,7 +43,7 @@ fun DiaryScreen(
             items(mine, key = { it.id }) { stall ->
                 // The diary shows your own latest visit, not someone else's.
                 val visit = stall.copy(reviews = stall.reviews.filter { it.author == user })
-                StallRow(visit, onClick = { onOpen(stall) })
+                StallRow(visit, here, onClick = { onOpen(stall) })
                 Text(visit.latest.text, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp))
                 HorizontalDivider()
             }

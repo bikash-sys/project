@@ -10,21 +10,21 @@ class StallsTest {
     private val stalls = sampleStalls()
 
     @Test fun noFilterShowsEverythingNearestFirst() {
-        val shown = stalls.matching(null, "")
+        val shown = stalls.matching(null, "", Bengaluru)
         assertEquals(stalls.size, shown.size)
         assertEquals("Raju golgappa", shown.first().name)
     }
 
     @Test fun choosingOrTypingADishShowsOnlyThatDish() {
-        assertEquals(setOf(Food.Momos), stalls.matching(Food.Momos, "").map { it.food }.toSet())
-        assertEquals(setOf(Food.Momos), stalls.matching(null, " momo ").map { it.food }.toSet())
-        assertTrue(stalls.matching(null, "biryani").isEmpty())
+        assertEquals(setOf(Food.Momos), stalls.matching(Food.Momos, "", Bengaluru).map { it.food }.toSet())
+        assertEquals(setOf(Food.Momos), stalls.matching(null, " momo ", Bengaluru).map { it.food }.toSet())
+        assertTrue(stalls.matching(null, "biryani", Bengaluru).isEmpty())
     }
 
     @Test fun repeatsNeedTheSameFoodInsideTheCircle() {
-        assertEquals(listOf(1), stalls.possibleRepeats(Food.Golgappa, UserSpot).map { it.id })
-        assertTrue(stalls.possibleRepeats(Food.Momos, UserSpot).isEmpty())
-        assertTrue(stalls.possibleRepeats(Food.Golgappa, Spot(200f, 200f)).isEmpty())
+        assertEquals(listOf(1), stalls.possibleRepeats(Food.Golgappa, Bengaluru).map { it.id })
+        assertTrue(stalls.possibleRepeats(Food.Momos, Bengaluru).isEmpty())
+        assertTrue(stalls.possibleRepeats(Food.Golgappa, Bengaluru.offset(200.0, 200.0)).isEmpty())
     }
 
     @Test fun ownPhotosAndPostsWithoutPhotosDoNotConfirmAStall() {
@@ -82,6 +82,7 @@ class StallsTest {
 
     private fun readyToPost(food: Food) = ThelaViewModel().apply {
         signIn("Asha")
+        located(Fix(Bengaluru, 10f))
         draft = Draft(fakePhoto(), food, "40", "8", "Very good")
     }
 
@@ -121,5 +122,58 @@ class StallsTest {
         app.cancelRepeat()
         assertEquals(5, app.stalls.size)
         assertEquals("Very good", app.draft.review)
+    }
+
+    @Test fun distancesMatchTheMetresMoved() {
+        assertEquals(100.0, Bengaluru.distanceTo(Bengaluru.offset(100.0, 0.0)), 0.5)
+        assertEquals(500.0, Bengaluru.distanceTo(Bengaluru.offset(300.0, -400.0)), 1.0)
+        assertTrue(Bengaluru.circle(50.0).all { kotlin.math.abs(it.distanceTo(Bengaluru) - 50.0) < 0.5 })
+        assertEquals(Bengaluru.circle(50.0).first(), Bengaluru.circle(50.0).last())
+    }
+
+    @Test fun distanceIsOnlyShownWhenLocationIsKnown() {
+        val stall = stalls[1]
+        assertEquals("Distance unknown", distanceText(stall, null))
+        assertEquals("About 170 m away", distanceText(stall, Bengaluru))
+        assertEquals("About 2.0 km away", distanceText(stall, stall.spot.offset(2000.0, 0.0)))
+    }
+
+    @Test fun postingNeedsAnExactLocation() {
+        val app = readyToPost(Food.Momos)
+        app.located(Fix(Bengaluru, 900f))
+        app.post()
+        assertEquals(5, app.stalls.size)
+        assertTrue(app.showMissing)
+        app.located(Fix(Bengaluru, 20f))
+        app.post()
+        assertEquals(6, app.stalls.size)
+    }
+
+    @Test fun aRoughFirstFixIsCorrectedByTheFirstExactOne() {
+        val app = ThelaViewModel()
+        val home = Spot(13.1, 77.6)
+        app.located(Fix(home.offset(500.0, 0.0), 800f))
+        app.located(Fix(home, 15f))
+        assertTrue(app.stalls.first().spot.distanceTo(home) < 50)
+        assertEquals(home, app.mapView.centre)
+    }
+
+    @Test fun laterFixesDoNotMoveTheSamplesOrTheMap() {
+        val app = ThelaViewModel()
+        val home = Spot(13.1, 77.6)
+        app.located(Fix(home, 10f))
+        assertTrue(app.stalls.first().spot.distanceTo(home) < 50)
+        assertEquals(home, app.mapView.centre)
+        app.located(Fix(home.offset(5000.0, 0.0), 10f))
+        assertTrue(app.stalls.first().spot.distanceTo(home) < 50)
+        assertEquals(home, app.mapView.centre)
+    }
+
+    @Test fun walkingDuringTheQuestionDoesNotMoveTheNewStall() {
+        val app = readyToPost(Food.Golgappa)
+        app.post()
+        app.located(Fix(Bengaluru.offset(300.0, 0.0), 10f))
+        app.answerRepeat(same = false)
+        assertEquals(Bengaluru, app.stalls.last().spot)
     }
 }

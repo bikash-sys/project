@@ -2,12 +2,20 @@
 
 Add the newest entry first. Keep planned work separate from completed work.
 
+## 2026-12-31 — Add a real map
+- Completed: Replaced the drawn map with MapLibre and OpenFreeMap. Added the phone's location, real distances and 100 m circles.
+- Evidence: 17 unit tests pass. The map, circles, tapping a stall, moving the map, distances and finding an exact location were checked on an Android 16 phone.
+- Still untested: Refusing location, having no internet, other phones, and posting a stall with a real photo.
+- Blocker: none
+- Next action: Post a stall on the phone, and choose a backend from the comparison in TECH_STACK.md (project owner).
+- Related decisions: D11, D12
+
 ## 2026-12-31 — Build a basic UI
 - Completed: Built the map, stall, add, diary and sign-in screens with sample data. Installed the app on an Android 16 phone.
 - Evidence: 11 unit tests pass. Search by dish, stall details, sign-in, missing-field messages, the empty diary and the removal question were checked on the phone.
 - Still untested: Taking a photo and posting a stall on the phone. Posting and "Is it this one?" are covered only by unit tests.
 - Blocker: none
-- Next action: Post a stall on the phone and give feedback on the UI (project owner). Then choose a map.
+- Next action: Post a stall on the phone and give feedback on the UI (project owner).
 - Related decisions: D10
 
 ## 2026-12-31 — Settle the open questions

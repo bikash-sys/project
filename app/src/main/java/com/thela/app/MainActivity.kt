@@ -30,6 +30,7 @@ import com.thela.app.ui.RepeatDialog
 import com.thela.app.ui.SignInScreen
 import com.thela.app.ui.StallScreen
 import com.thela.app.ui.ThelaTheme
+import com.thela.app.ui.rememberLocationAccess
 
 class MainActivity : ComponentActivity() {
     private val app: ThelaViewModel by viewModels()
@@ -46,6 +47,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun ThelaApp(app: ThelaViewModel) {
     val screen = app.screen
+    val here = app.here?.spot
+    val location = rememberLocationAccess(app::located)
     BackHandler(enabled = screen != Screen.Map) { app.back() }
 
     Scaffold(
@@ -62,6 +65,10 @@ fun ThelaApp(app: ThelaViewModel) {
         when (screen) {
             Screen.Map -> MapScreen(
                 app.stalls,
+                here,
+                location,
+                app.mapView,
+                onMapMoved = { app.mapView = it },
                 onOpen = { app.go(Screen.Detail(it.id, from = Screen.Map)) },
                 onAdd = { app.goSignedIn(Screen.Add) },
                 modifier = fill.statusBarsPadding(),
@@ -69,13 +76,14 @@ fun ThelaApp(app: ThelaViewModel) {
             Screen.Diary -> DiaryScreen(
                 app.user,
                 app.stalls,
+                here,
                 onOpen = { app.go(Screen.Detail(it.id, from = Screen.Diary)) },
                 onSignIn = { app.goSignedIn(Screen.Diary) },
                 onAdd = { app.goSignedIn(Screen.Add) },
                 modifier = fill,
             )
             Screen.Add -> {
-                AddScreen(app.draft, app.showMissing, { app.draft = it }, app::post, fill.imePadding())
+                AddScreen(app.draft, app.here, location, app.showMissing, { app.draft = it }, app::post, fill.imePadding())
                 app.repeats.firstOrNull()?.let { RepeatDialog(it, app::answerRepeat, app::cancelRepeat) }
             }
             is Screen.SignIn -> SignInScreen(app::back, app::signIn, fill.imePadding())
@@ -83,6 +91,7 @@ fun ThelaApp(app: ThelaViewModel) {
                 key(stall.id) {
                     StallScreen(
                         stall,
+                        here,
                         signedIn = app.user != null,
                         onBack = app::back,
                         onSignIn = { app.goSignedIn(screen) },

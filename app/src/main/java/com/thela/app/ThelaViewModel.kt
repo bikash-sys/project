@@ -14,6 +14,8 @@ sealed interface Screen {
     data class SignIn(val next: Screen, val back: Screen) : Screen
 }
 
+data class MapView(val centre: Spot, val zoom: Double)
+
 data class Draft(
     val photo: Bitmap? = null,
     val food: Food? = null,
@@ -40,6 +42,11 @@ class ThelaViewModel : ViewModel() {
         private set
     var user by mutableStateOf<String?>(null)
         private set
+    var here by mutableStateOf<Fix?>(null)
+        private set
+
+    /** Where the map was left, so it looks the same when you come back to it. */
+    var mapView by mutableStateOf(MapView(Bengaluru, 15.0))
     var draft by mutableStateOf(Draft())
     var showMissing by mutableStateOf(false)
         private set
@@ -47,6 +54,19 @@ class ThelaViewModel : ViewModel() {
     /** Existing stalls still to ask "Is it this one?" about. */
     var repeats by mutableStateOf<List<Stall>>(emptyList())
         private set
+
+    private var placedExactly = false
+
+    fun located(fix: Fix) {
+        if (here == null || (fix.exact && !placedExactly)) {
+            // The first fix can be hundreds of metres off, so place everything again on the first exact one.
+            placedExactly = fix.exact
+            val moved = sampleStalls(fix.spot).associate { it.id to it.spot }
+            stalls = stalls.map { it.copy(spot = moved[it.id] ?: it.spot) }
+            mapView = MapView(fix.spot, 15.5)
+        }
+        here = fix
+    }
 
     fun go(to: Screen) { screen = to }
 
@@ -72,13 +92,18 @@ class ThelaViewModel : ViewModel() {
 
     fun post() {
         val food = draft.food
-        if (food == null || draft.missing.isNotEmpty()) {
+        val spot = here?.takeIf { it.exact }?.spot
+        if (food == null || spot == null || draft.missing.isNotEmpty()) {
             showMissing = true
             return
         }
-        repeats = stalls.possibleRepeats(food, UserSpot)
+        postingAt = spot
+        repeats = stalls.possibleRepeats(food, spot)
         if (repeats.isEmpty()) createStall()
     }
+
+    /** Fixed when posting starts, so walking off mid-question does not move the stall. */
+    private var postingAt: Spot? = null
 
     fun answerRepeat(same: Boolean) {
         val asked = repeats.firstOrNull() ?: return
@@ -105,12 +130,13 @@ class ThelaViewModel : ViewModel() {
 
     private fun createStall() {
         val food = draft.food ?: return
+        val spot = postingAt ?: return
         val id = (stalls.maxOfOrNull { it.id } ?: 0) + 1
         stalls = stalls + Stall(
             id = id,
             name = draft.name.trim().ifEmpty { "${food.label} stall" },
             food = food,
-            spot = UserSpot,
+            spot = spot,
             addedBy = user.orEmpty(),
             status = Status.Unverified,
             reviews = listOf(draftReview()),

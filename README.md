@@ -6,18 +6,18 @@ College students exploring new areas of Bengaluru struggle to find good, cheap s
 
 ## Project status
 
-**A basic UI runs on an Android phone. It uses sample stalls and saves nothing.**
+**A basic UI runs on an Android phone. It has a real map, but the stalls are samples and nothing is saved.**
 
 What works now:
 
-- Browse sample stalls on a drawn map and in a list, and filter by dish.
+- Browse sample stalls on a real street map and in a list, and filter by dish.
+- See where you are and how far each stall is, if you allow location.
 - Open a stall to see its price, reviews, comments and status.
 - Add a stall with a photo, food, price, quantity and review. The app asks "Is it this one?" when needed.
 - See your own posts in the food diary.
 
 What does not exist yet:
 
-- A real map and your real location
 - Real accounts. Sign-in only asks for a name.
 - Saving or sharing. Everything you add is gone when the app closes, and removal requests go nowhere.
 - Admin screens
@@ -32,7 +32,7 @@ Decided so far:
 - Anyone can look without an account. Adding a stall needs one.
 - Directions, a home screen widget and nearby alerts are not in the first version.
 
-The app uses Kotlin and Jetpack Compose. The map, backend and database are [not chosen yet](docs/TECH_STACK.md), and one [open question](docs/REQUIREMENTS.md#open-questions) remains.
+The app uses Kotlin, Jetpack Compose and MapLibre. Maps come from [OpenFreeMap](https://openfreemap.org/) and use [OpenStreetMap](https://www.openstreetmap.org/copyright) data. The backend and database are [not chosen yet](docs/TECH_STACK.md), and one [open question](docs/REQUIREMENTS.md#open-questions) remains.
 
 ## Run it on a phone
 

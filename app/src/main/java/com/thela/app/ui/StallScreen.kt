@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.thela.app.Spot
 import com.thela.app.Stall
 import com.thela.app.distanceText
 import com.thela.app.priceText
@@ -34,6 +35,7 @@ import com.thela.app.priceText
 @Composable
 fun StallScreen(
     stall: Stall,
+    here: Spot?,
     signedIn: Boolean,
     onBack: () -> Unit,
     onSignIn: () -> Unit,
@@ -53,7 +55,7 @@ fun StallScreen(
             StallPhoto(stall, stall.latest, Modifier.fillMaxWidth().height(200.dp))
             PriceSign(stall.latest.price, stall.latest.quantity, size = 34.sp)
             Column {
-                Text("${stall.food.label}. ${distanceText(stall)}.")
+                Text("${stall.food.label}. ${distanceText(stall, here)}.")
                 StatusText(stall, detailed = true)
             }
 
